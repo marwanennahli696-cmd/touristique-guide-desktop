@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "casablanca",
+    "name": "Casablanca",
+    "subtitle": "Métropole atlantique",
+    "description": "Grande métropole économique du Maroc, célèbre pour la Mosquée Hassan II et la Corniche. \r\n",
+    "image": "assets/cities/hassan2.jpg",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106376.73640001091!2d-7.669565699053978!3d33.5722600851877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "accent": [
+      82,
+      116,
+      158
+    ],
+    "stats": {
+      "population": "3 360 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Océanique"
+    },
+    "location": {
+      "lat": 33.5722600851877,
+      "lng": -7.669565699053978
+    },
+    "restaurants": [
+      {
+        "name": "La Sqala",
+        "image": "assets/cities/sqala.jpg",
+        "note": "Cuisine marocaine traditionnelle.",
+        "stars": 4
+      },
+      {
+        "name": "Rick's Café",
+        "image": "assets/cities/rickscafe.png",
+        "note": "Ambiance inspirée du film Casablanca.",
+        "stars": 4
+      },
+      {
+        "name": "Le Cabestan",
+        "image": "assets/cities/caebestan.png",
+        "note": "Vue sur l’océan Atlantique.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Four Seasons",
+        "image": "assets/cities/four.png",
+        "note": "Hôtel de luxe face à l’océan.",
+        "stars": 5
+      },
+      {
+        "name": "Hyatt Regency",
+        "image": "assets/cities/hyatt.png",
+        "note": "Centre-ville moderne.",
+        "stars": 5
+      },
+      {
+        "name": "Sofitel Tour Blanche",
+        "image": "assets/cities/sofitel.jpg",
+        "note": "Hôtel 5 étoiles spa.",
+        "stars": 5
+      }
+    ],
+    "transports": [
+      {
+        "name": "Train",
+        "note": "ONCF",
+        "stars": 4
+      },
+      {
+        "name": "Tramway",
+        "note": "T1, T2, T3, T4",
+        "stars": 4
+      },
+      {
+        "name": "Busway",
+        "note": "BH1, BH2",
+        "stars": 4
+      },
+      {
+        "name": "Bus",
+        "note": "ALSA",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Rouge urbain, Blanc interurbain",
+        "stars": 4
+      }
+    ],
+    "places": [
+      {
+        "name": "Mosquée Hassan II",
+        "image": "assets/cities/hassan2.jpg",
+        "note": "Grande mosquée au bord de l’océan.",
+        "stars": 4
+      },
+      {
+        "name": "Corniche Ain Diab",
+        "image": "assets/cities/cornich.jpg",
+        "note": "Zone touristique animée.",
+        "stars": 4
+      },
+      {
+        "name": "Morocco Mall",
+        "image": "assets/cities/mall.jpg",
+        "note": "Plus grand mall d’Afrique.",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "marrakech",
+    "name": "Marrakech",
+    "subtitle": "La ville rouge",
+    "description": "Ville rouge touristique célèbre pour Jemaa el-Fna et les riads.",
+    "accent": [
+      196,
+      78,
+      52
+    ],
+    "stats": {
+      "population": "928 850",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Ensoleillé"
+    },
+    "location": {
+      "lat": 31.63459498917033,
+      "lng": -8.09025470347593
+    },
+    "image": "assets/cities/marrakech.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108703.12973883422!2d-8.09025470347593!3d31.63459498917033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "restaurants": [
+      {
+        "name": "Nomad",
+        "image": "assets/cities/nomad.jpg",
+        "note": "Cuisine moderne médina.",
+        "stars": 4
+      },
+      {
+        "name": "Le Jardin",
+        "image": "assets/cities/jardin.jpg",
+        "note": "Restaurant jardin vert.",
+        "stars": 4
+      },
+      {
+        "name": "Dar Moha",
+        "image": "assets/cities/moha.jpg",
+        "note": "Gastronomie raffinée.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "La Mamounia",
+        "image": "assets/cities/mamoniya.jpg",
+        "note": "Hôtel légendaire luxe.",
+        "stars": 5
+      },
+      {
+        "name": "Royal Mansour",
+        "image": "assets/cities/royal.jpg",
+        "note": "Riads ultra luxe.",
+        "stars": 5
+      },
+      {
+        "name": "Riad BE",
+        "image": "assets/cities/riad.jpg",
+        "note": "Riad moderne traditionnel.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Jemaa el-Fna",
+        "image": "assets/cities/alfna.jpg",
+        "note": "Place animée célèbre.",
+        "stars": 4
+      },
+      {
+        "name": "Jardin Majorelle",
+        "image": "assets/cities/jarda.jpg",
+        "note": "Jardin bleu artistique.",
+        "stars": 4
+      },
+      {
+        "name": "Palais Bahia",
+        "image": "assets/cities/bahiya.jpg",
+        "note": "Palais historique marocain.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Train",
+        "note": "ONCF",
+        "stars": 4
+      },
+      {
+        "name": "Bus",
+        "note": "ALSA",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi beige",
+        "stars": 4
+      },
+      {
+        "name": "Calèche",
+        "note": "Transport touristique",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "rabat",
+    "name": "Rabat",
+    "subtitle": "Capitale administrative",
+    "description": "Capitale administrative et historique du Maroc.",
+    "accent": [
+      176,
+      130,
+      78
+    ],
+    "stats": {
+      "population": "580 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Océanique"
+    },
+    "location": {
+      "lat": 33.96919139226941,
+      "lng": -6.939664293039824
+    },
+    "image": "assets/cities/rabat.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105885.07179697283!2d-6.939664293039824!3d33.96919139226941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "restaurants": [
+      {
+        "name": "Dinarjat",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine traditionnelle palais.",
+        "stars": 4
+      },
+      {
+        "name": "Le Dhow",
+        "image": "assets/cities/dhow.jpg",
+        "note": "Restaurant flottant.",
+        "stars": 4
+      },
+      {
+        "name": "Villa Mandarine",
+        "image": "assets/cities/mandarine.jpg",
+        "note": "Restaurant élégant calme.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Sofitel Rabat",
+        "image": "assets/cities/sofitelrabat.jpg",
+        "note": "Hôtel luxe spa.",
+        "stars": 5
+      },
+      {
+        "name": "Riad Kalaa",
+        "image": "assets/cities/riad2.jpg",
+        "note": "Riad traditionnel médina.",
+        "stars": 5
+      },
+      {
+        "name": "Hotel Balima",
+        "image": "assets/cities/balima.jpg",
+        "note": "Hôtel historique centre-ville.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Tour Hassan",
+        "image": "assets/cities/hassan.jpg",
+        "note": "Monument historique.",
+        "stars": 4
+      },
+      {
+        "name": "Kasbah des Oudayas",
+        "image": "assets/cities/kasbah.jpg",
+        "note": "Vue sur l’océan.",
+        "stars": 4
+      },
+      {
+        "name": "Chellah",
+        "image": "assets/cities/chellah.jpg",
+        "note": "Site archéologique.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Train",
+        "note": "ONCF",
+        "stars": 4
+      },
+      {
+        "name": "Tramway",
+        "note": "Rabat-Salé Tramway",
+        "stars": 4
+      },
+      {
+        "name": "Bus",
+        "note": "ALSA",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi bleu",
+        "stars": 4
+      },
+      {
+        "name": "Calèche",
+        "note": "Transport touristique",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "agadir",
+    "name": "Agadir",
+    "subtitle": "Plages et soleil",
+    "description": "Ville balnéaire connue pour ses plages.",
+    "accent": [
+      232,
+      142,
+      64
+    ],
+    "stats": {
+      "population": "421 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Doux toute l'année"
+    },
+    "location": {
+      "lat": 30.419721127882955,
+      "lng": -9.660146258189156
+    },
+    "image": "assets/cities/agadir.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d110098.48652927224!2d-9.660146258189156!3d30.419721127882955",
+    "restaurants": [
+      {
+        "name": "Pure Passion",
+        "image": "assets/cities/passion.jpg",
+        "note": "Vue marina.",
+        "stars": 4
+      },
+      {
+        "name": "Le Nil Bleu",
+        "image": "assets/cities/nilbleu.jpg",
+        "note": "Cuisine mixte.",
+        "stars": 4
+      },
+      {
+        "name": "La Scala",
+        "image": "assets/cities/scala.jpg",
+        "note": "Fruits de mer.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Sofitel Agadir",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Hôtel plage.",
+        "stars": 5
+      },
+      {
+        "name": "Atlantic Palace",
+        "image": "assets/cities/atlantic.jpg",
+        "note": "Complexe luxe.",
+        "stars": 5
+      },
+      {
+        "name": "Royal Atlas",
+        "image": "assets/cities/atlas.jpg",
+        "note": "Bord de mer.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Plage Agadir",
+        "image": "assets/cities/plage.jpg",
+        "note": "Grande plage touristique.",
+        "stars": 4
+      },
+      {
+        "name": "Kasbah Oufella",
+        "image": "assets/cities/oufla.jpg",
+        "note": "Vue panoramique.",
+        "stars": 4
+      },
+      {
+        "name": "Souk El Had",
+        "image": "assets/cities/sooq.jpg",
+        "note": "Grand marché local.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Bus",
+        "note": "ALSA",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi orange",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "essaouira",
+    "name": "Essaouira",
+    "subtitle": "Vent et océan",
+    "description": "Ville côtière artistique et calme.",
+    "accent": [
+      38,
+      130,
+      152
+    ],
+    "stats": {
+      "population": "78 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Venteux et tempéré"
+    },
+    "location": {
+      "lat": 31.51094189993386,
+      "lng": -9.783141774236656
+    },
+    "image": "assets/cities/essaouira.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27211.849372511082!2d-9.783141774236656!3d31.51094189993386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "restaurants": [
+      {
+        "name": "Caravane Café",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Ambiance artistique.",
+        "stars": 4
+      },
+      {
+        "name": "Madada",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine raffinée.",
+        "stars": 4
+      },
+      {
+        "name": "Umia",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine méditerranéenne.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Heure Bleue Palais",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Riad luxe historique.",
+        "stars": 5
+      },
+      {
+        "name": "Atlas Essaouira",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Hôtel moderne mer.",
+        "stars": 5
+      },
+      {
+        "name": "Riad Mimouna",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Vue océan.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Médina Essaouira",
+        "image": "assets/cities/swira.jpg",
+        "note": "UNESCO.",
+        "stars": 4
+      },
+      {
+        "name": "Port",
+        "image": "assets/cities/bab.jpg",
+        "note": "Port traditionnel.",
+        "stars": 4
+      },
+      {
+        "name": "Plage",
+        "image": "assets/cities/plagswira.jpg",
+        "note": "Surf spot.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Bus",
+        "note": "CTM",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi bleu",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "chefchaouen",
+    "name": "Chefchaouen",
+    "subtitle": "La ville bleue",
+    "description": "Ville bleue dans les montagnes du Rif.",
+    "accent": [
+      56,
+      116,
+      184
+    ],
+    "stats": {
+      "population": "43 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Montagnard"
+    },
+    "location": {
+      "lat": 35.17098077528405,
+      "lng": -5.312180173551946
+    },
+    "image": "assets/cities/chefchaouen.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52182.785649268015!2d-5.312180173551946!3d35.17098077528405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "restaurants": [
+      {
+        "name": "Casa Hassan",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine locale.",
+        "stars": 4
+      },
+      {
+        "name": "Bab Ssour",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine traditionnelle.",
+        "stars": 4
+      },
+      {
+        "name": "Sindibad",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Petit restaurant local.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Dar Echchaouen",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Vue montagne.",
+        "stars": 5
+      },
+      {
+        "name": "Parador",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Confort moderne.",
+        "stars": 5
+      },
+      {
+        "name": "Casa Perleta",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Riad bleu.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Médina bleue",
+        "image": "assets/cities/bleu.jpg",
+        "note": "Ville bleue.",
+        "stars": 4
+      },
+      {
+        "name": "Ras El Ma",
+        "image": "assets/cities/ras.jpg",
+        "note": "Source naturelle.",
+        "stars": 4
+      },
+      {
+        "name": "Montagnes Rif",
+        "image": "assets/cities/montan.jpg",
+        "note": "Nature.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Bus",
+        "note": "Interurbain",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi bleu",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "fes",
+    "name": "Fès",
+    "subtitle": "Capitale spirituelle",
+    "description": "Ville impériale et spirituelle du Maroc.",
+    "accent": [
+      168,
+      132,
+      64
+    ],
+    "stats": {
+      "population": "1 100 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Continental"
+    },
+    "location": {
+      "lat": 34.02393537105657,
+      "lng": -5.084141890367842
+    },
+    "image": "assets/cities/fes.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105816.86308671138!2d-5.084141890367842!3d34.02393537105657",
+    "restaurants": [
+      {
+        "name": "Nur",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Gastronomie moderne.",
+        "stars": 4
+      },
+      {
+        "name": "Riad Rcif",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine traditionnelle.",
+        "stars": 4
+      },
+      {
+        "name": "Maison Bleue",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Restaurant luxe.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Riad Fès",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Riad luxe médina.",
+        "stars": 5
+      },
+      {
+        "name": "Palais Faraj",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Vue panoramique.",
+        "stars": 5
+      },
+      {
+        "name": "Hotel Mounia",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Hôtel moderne.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Médina de Fès",
+        "image": "assets/cities/fes1.jpg",
+        "note": "UNESCO.",
+        "stars": 4
+      },
+      {
+        "name": "Tanneries Chouara",
+        "image": "assets/cities/chouara.jpg",
+        "note": "Artisanat cuir.",
+        "stars": 4
+      },
+      {
+        "name": "Université Al Quaraouiyine",
+        "image": "assets/cities/univi.jpg",
+        "note": "Ancienne université.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Train",
+        "note": "ONCF",
+        "stars": 4
+      },
+      {
+        "name": "Bus",
+        "note": "CTM",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi bleu",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "tanger",
+    "name": "Tanger",
+    "description": "Ville entre deux mers.",
+    "accent": [
+      156,
+      96,
+      64
+    ],
+    "stats": {
+      "population": "632 000",
+      "language": "Arabe / Français",
+      "currency": "MAD (Dirham)",
+      "climate": "Continental"
+    },
+    "location": {
+      "lat": 33.8809981445023,
+      "lng": -5.579219939278736
+    },
+    "image": "assets/cities/tanger.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d103599.79989916949!2d-5.917042889615531!3d35.76324603250942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1",
+    "restaurants": [
+      {
+        "name": "El Morocco Club",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Chic international.",
+        "stars": 4
+      },
+      {
+        "name": "Saveur du Poisson",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Poisson frais.",
+        "stars": 4
+      },
+      {
+        "name": "Le Nabab",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine moderne.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Hilton Tanger",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Vue mer.",
+        "stars": 5
+      },
+      {
+        "name": "Mövenpick",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Luxe.",
+        "stars": 5
+      },
+      {
+        "name": "Barceló",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Bord de mer.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Cap Spartel",
+        "image": "assets/cities/tange.jpg",
+        "note": "Deux mers.",
+        "stars": 4
+      },
+      {
+        "name": "Grotte d’Hercule",
+        "image": "assets/cities/grotte.jpg",
+        "note": "Mythique.",
+        "stars": 4
+      },
+      {
+        "name": "Kasbah",
+        "image": "assets/cities/kasbah1.jpg",
+        "note": "Historique.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Train",
+        "note": "ONCF",
+        "stars": 4
+      },
+      {
+        "name": "Bus",
+        "note": "ALSA",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Petit taxi bleu",
+        "stars": 4
+      }
+    ],
+    "subtitle": "Ville entre deux mers"
+  },
+  {
+    "id": "merzouga",
+    "name": "Merzouga",
+    "subtitle": "Porte du Sahara",
+    "description": "Porte du désert du Sahara.",
+    "accent": [
+      222,
+      150,
+      86
+    ],
+    "stats": {
+      "population": "1 500",
+      "language": "Arabe / Berbère",
+      "currency": "MAD (Dirham)",
+      "climate": "Désertique"
+    },
+    "location": {
+      "lat": 31.081205200708673,
+      "lng": -4.055538071628708
+    },
+    "image": "assets/cities/merzouga.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54672.41517276999!2d-4.055538071628708!3d31.081205200708673",
+    "restaurants": [
+      {
+        "name": "Cafe du Sud",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine locale.",
+        "stars": 4
+      },
+      {
+        "name": "Yasmina",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Traditionnel désert.",
+        "stars": 4
+      },
+      {
+        "name": "Nomad House",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Expérience désert.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Desert Camp",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Camp luxe dunes.",
+        "stars": 5
+      },
+      {
+        "name": "Kasbah Tombouctou",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Hôtel désert.",
+        "stars": 5
+      },
+      {
+        "name": "Riad Madu",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Authentique Sahara.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Erg Chebbi",
+        "image": "assets/cities/chebbi.jpg",
+        "note": "Dunes Sahara.",
+        "stars": 4
+      },
+      {
+        "name": "Balade chameau",
+        "image": "assets/cities/chemeau.jpg",
+        "note": "Tour désert.",
+        "stars": 4
+      },
+      {
+        "name": "Coucher soleil",
+        "image": "assets/cities/soleil.jpg",
+        "note": "Vue magique.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Bus",
+        "note": "CTM / Supratours",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Grand taxi désert",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "id": "ouarzazate",
+    "name": "Ouarzazate",
+    "subtitle": "Hollywood marocain",
+    "description": "Hollywood du Maroc et porte du désert.",
+    "accent": [
+      196,
+      130,
+      70
+    ],
+    "stats": {
+      "population": "71 000",
+      "language": "Arabe / Berbère",
+      "currency": "MAD (Dirham)",
+      "climate": "Sec et désertique"
+    },
+    "location": {
+      "lat": 30.93551586838126,
+      "lng": -6.9737891232440905
+    },
+    "image": "assets/cities/ouarzazate.png",
+    "map_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d54756.0376238965!2d-6.9737891232440905!3d30.93551586838126",
+    "restaurants": [
+      {
+        "name": "Kasbah Restaurant",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine locale.",
+        "stars": 4
+      },
+      {
+        "name": "Jardin des Arômes",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "Cuisine fine.",
+        "stars": 4
+      },
+      {
+        "name": "Chez Dimitri",
+        "image": "assets/cities/dinarjat.jpg",
+        "note": "International.",
+        "stars": 4
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Berbère Palace",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Hôtel cinéma.",
+        "stars": 5
+      },
+      {
+        "name": "Oscar Hotel",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Proche studios.",
+        "stars": 5
+      },
+      {
+        "name": "Ksar Ighnda",
+        "image": "assets/cities/sofitel1.jpg",
+        "note": "Kasbah luxe.",
+        "stars": 5
+      }
+    ],
+    "places": [
+      {
+        "name": "Aït Ben Haddou",
+        "image": "assets/cities/haddo.jpg",
+        "note": "UNESCO site.",
+        "stars": 4
+      },
+      {
+        "name": "Atlas Studios",
+        "image": "assets/cities/studio.jpg",
+        "note": "Films célèbres.",
+        "stars": 4
+      },
+      {
+        "name": "Kasbah Taourirt",
+        "image": "assets/cities/kasbahh.jpg",
+        "note": "Patrimoine.",
+        "stars": 4
+      }
+    ],
+    "transports": [
+      {
+        "name": "Bus",
+        "note": "CTM / Supratours",
+        "stars": 4
+      },
+      {
+        "name": "Taxi",
+        "note": "Grand taxi",
+        "stars": 4
+      }
+    ]
+  }
+]
