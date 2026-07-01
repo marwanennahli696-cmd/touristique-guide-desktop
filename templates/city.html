@@ -19,19 +19,19 @@
     </div>
     <nav class="city-nav" id="city-nav">
       <button class="nav-btn active" data-section="overview" onclick="switchSection('overview')">
-        {{ _('apercu') }}
+        <i class="fas fa-eye"></i> {{ _('apercu') }}
       </button>
       <button class="nav-btn" data-section="restaurants" onclick="switchSection('restaurants')">
-        {{ _('restaurants_nav') }}
+        <i class="fas fa-utensils"></i> {{ _('restaurants_nav') }}
       </button>
       <button class="nav-btn" data-section="hotels" onclick="switchSection('hotels')">
-        {{ _('hotels_nav') }}
+        <i class="fas fa-hotel"></i> {{ _('hotels_nav') }}
       </button>
       <button class="nav-btn" data-section="transports" onclick="switchSection('transports')">
-        {{ _('transports_nav') }}
+        <i class="fas fa-car"></i> {{ _('transports_nav') }}
       </button>
       <button class="nav-btn" data-section="places" onclick="switchSection('places')">
-        {{ _('lieux_nav') }}
+        <i class="fas fa-landmark"></i> {{ _('lieux_nav') }}
       </button>
     </nav>
   </aside>
@@ -136,7 +136,7 @@
           <div class="item-info">
             <h3>
               {% set t = item.name|lower %}
-              {% if 'train' in t %}🚂{% elif 'tram' in t %}🚊{% elif 'bus' in t %}🚌{% elif 'taxi' in t %}🚕{% elif 'calèche' in t or 'caleche' in t %}🐴{% else %}🚗{% endif %}
+              {% if 'train' in t %}<i class="fas fa-train"></i>{% elif 'tram' in t %}<i class="fas fa-tram"></i>{% elif 'bus' in t %}<i class="fas fa-bus"></i>{% elif 'taxi' in t %}<i class="fas fa-taxi"></i>{% elif 'calèche' in t or 'caleche' in t %}<i class="fas fa-horse"></i>{% else %}<i class="fas fa-car"></i>{% endif %}
               {{ item.name }}
             </h3>
             {% if item.note %}<p>{{ item.note }}</p>{% endif %}
@@ -174,7 +174,7 @@
     </div>
   </div>
 </div>
-<div style="margin-top: 24px;">
+<div style="margin-top: 8px;">
   <a href="/" style="display: inline-block; border: 2px solid #3ea8da; border-radius: 8px; padding: 10px 24px; color: #3ea8da; font-weight: 600;">{{ _('retour') }}</a>
 </div>
 
@@ -189,17 +189,17 @@
       <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_name') }}</label><input type="text" id="res-name" value="{{ user.first_name }} {{ user.last_name }}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#e0e0e0;font-size:12px;outline:none;"></div>
       <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_email') }}</label><input type="email" id="res-email" value="{{ user.email }}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#e0e0e0;font-size:12px;outline:none;"></div>
       <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_phone') }}</label><input type="tel" id="res-phone" value="{{ user.phone }}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#e0e0e0;font-size:12px;outline:none;"></div>
-      <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('birthdate') }}</label><input type="date" id="res-birthdate" value="{{ user.birthdate }}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#e0e0e0;font-size:12px;outline:none;"></div>
+      <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('birthdate') }}</label><input type="date" id="res-birthdate" value="{{ user.birthdate }}" pattern="\d{4}-\d{2}-\d{2}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#e0e0e0;font-size:12px;outline:none;"></div>
       <div id="res-hotel-fields" style="display:none;">
-        <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_date_res') }}</label><input type="date" id="res-date-res" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
-        <div style="display:flex;gap:8px;">
-          <div class="form-group" style="flex:1;"><label style="color:#ccc;font-size:11px;">{{ _('reserve_nights') }} <span style="color:#8899aa;">(100dh)</span></label><input type="number" id="res-nights" min="0" value="0" oninput="calcTotal()" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
-          <div class="form-group" style="flex:1;"><label style="color:#ccc;font-size:11px;">{{ _('reserve_persons') }} <span style="color:#8899aa;">(50dh)</span></label><input type="number" id="res-persons" min="0" value="0" oninput="calcTotal()" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
+        <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_date_res') }}</label><input type="date" id="res-date-res" pattern="\d{4}-\d{2}-\d{2}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
+          <div style="display:flex;gap:8px;">
+          <div class="form-group" style="flex:1;"><label style="color:#ccc;font-size:11px;">{{ _('reserve_nights') }} <span style="color:#8899aa;">(100dh)</span></label><input type="number" id="res-nights" min="1" value="1" oninput="calcTotal()" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
+          <div class="form-group" style="flex:1;"><label style="color:#ccc;font-size:11px;">{{ _('reserve_persons') }} <span style="color:#8899aa;">(50dh)</span></label><input type="number" id="res-persons" min="1" value="1" oninput="calcTotal()" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
         </div>
         <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_total') }}</label><input type="text" id="res-total" readonly style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#111;color:#3ea8da;font-size:12px;font-weight:700;outline:none;"></div>
       </div>
       <div id="res-restaurant-fields" style="display:none;">
-        <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_date_res') }}</label><input type="date" id="res-date-res-r" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
+        <div class="form-group"><label style="color:#ccc;font-size:11px;">{{ _('reserve_date_res') }}</label><input type="date" id="res-date-res-r" pattern="\d{4}-\d{2}-\d{2}" style="width:100%;padding:7px 10px;border:1px solid #2a2a4a;border-radius:6px;background:#000;color:#e0e0e0;font-size:12px;outline:none;"></div>
         <div style="border:1px solid #2a2a4a;border-radius:8px;padding:10px;margin-bottom:8px;">
           <h4 style="color:#3ea8da;margin:0 0 6px;font-size:12px;">{{ _('menu_title') }}</h4>
           {% set menu_items = [
@@ -278,59 +278,90 @@ function calcMenuTotal() {
   }
   document.getElementById('res-total-r').textContent = total.toFixed(2) + ' MAD';
 }
+function showMsg(txt, err) {
+  var m = document.getElementById('reserve-msg');
+  m.textContent = txt;
+  m.style.color = err ? '#dc3545' : '#5ac482';
+  m.style.display = 'block';
+}
 function submitReserve() {
-  var category = document.getElementById('res-category').value;
-  var extra = {};
-  if (category === 'hotel') {
-    extra.date_res = document.getElementById('res-date-res').value;
-    extra.nights = document.getElementById('res-nights').value;
-    extra.persons = document.getElementById('res-persons').value;
-    extra.total = document.getElementById('res-total').value;
-    extra.menu_items = '';
+  var m = document.getElementById('reserve-msg');
+  m.style.display = 'none';
+  var cat = document.getElementById('res-category').value;
+  var ok = true;
+  var err = '';
+  if (cat === 'hotel') {
+    var n = parseInt(document.getElementById('res-nights').value) || 0;
+    var p = parseInt(document.getElementById('res-persons').value) || 0;
+    var d = document.getElementById('res-date-res').value;
+    if (!d) { ok = false; err = '{{ _('reserve_enter_date') }}'; }
+    else if (n < 1) { ok = false; err = '{{ _('reserve_err_nights') }}'; }
+    else if (p < 1) { ok = false; err = '{{ _('reserve_err_persons') }}'; }
+    else if (p === 1 && n >= 9) { ok = false; err = '{{ _('reserve_err_1p9n') }}'; }
+    if (!ok) { showMsg(err, true); return false; }
   } else {
-    extra.date_res = document.getElementById('res-date-res-r').value;
-    if (!extra.date_res) { alert('{{ _('reserve_enter_date') }}'); return; }
-    extra.total = document.getElementById('res-total-r').textContent;
+    var d = document.getElementById('res-date-res-r').value;
+    if (!d) { showMsg('{{ _('reserve_enter_date') }}', true); return false; }
+    var qs = document.querySelectorAll('#res-restaurant-fields .menu-qty');
+    var hasItem = false;
+    for (var i = 0; i < qs.length; i++) {
+      if ((parseInt(qs[i].value) || 0) > 0) { hasItem = true; break; }
+    }
+    if (!hasItem) { showMsg('{{ _('reserve_err_menu') }}', true); return false; }
+  }
+  var extra = {};
+  if (cat === 'hotel') {
+    extra = {
+      date_res: document.getElementById('res-date-res').value,
+      nights: document.getElementById('res-nights').value,
+      persons: document.getElementById('res-persons').value,
+      total: document.getElementById('res-total').value,
+      menu_items: ''
+    };
+  } else {
     var items = [];
     var qs = document.querySelectorAll('#res-restaurant-fields .menu-qty');
     for (var i = 0; i < qs.length; i++) {
       var qty = parseInt(qs[i].value) || 0;
-      if (qty > 0) {
-        items.push({key: qs[i].getAttribute('data-key'), qty: qty});
-      }
+      if (qty > 0) items.push({key: qs[i].getAttribute('data-key'), qty: qty});
     }
-    extra.menu_items = JSON.stringify(items);
-    extra.nights = '';
-    extra.persons = '';
+    extra = {
+      date_res: document.getElementById('res-date-res-r').value,
+      nights: '',
+      persons: '',
+      total: document.getElementById('res-total-r').textContent,
+      menu_items: JSON.stringify(items)
+    };
   }
   var data = {
     city_id: document.getElementById('res-city-id').value,
     city_name: document.getElementById('res-city-name').value,
-    category: category,
+    category: cat,
     item_name: document.getElementById('res-item-name').value,
     name: document.getElementById('res-name').value,
     email: document.getElementById('res-email').value,
     phone: document.getElementById('res-phone').value,
     birthdate: document.getElementById('res-birthdate').value,
     date_res: extra.date_res,
-    nights: extra.nights || '',
-    persons: extra.persons || '',
-    total: extra.total || '',
+    nights: extra.nights,
+    persons: extra.persons,
+    total: extra.total,
     menu_items: extra.menu_items,
   };
   fetch('/api/reserve', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(data)
-  }).then(function(r){ return r.json(); }).then(function(d){
-    if(d.ok) {
+  }).then(function(r){
+    return r.json().then(function(d){ return {s: r.status, b: d}; });
+  }).then(function(res){
+    if (res.s === 200) {
       document.getElementById('reserve-form').style.display = 'none';
-      document.getElementById('reserve-msg').style.display = 'block';
-      document.getElementById('reserve-msg').textContent = '{{ _('reserve_success') }}';
+      showMsg('{{ _('reserve_success') }}', false);
     } else {
-      alert('{{ _('reserve_error') }}');
+      showMsg(res.b.error || '{{ _('reserve_error') }}', true);
     }
-  }).catch(function(){ alert('{{ _('reserve_error') }}'); });
+  }).catch(function(){ showMsg('{{ _('reserve_error') }}', true); });
 }
 </script>
 {% endblock %}

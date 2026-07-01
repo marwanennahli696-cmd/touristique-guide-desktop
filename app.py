@@ -2,23 +2,37 @@ import os
 import sys
 import json
 import smtplib
+
+import re
 import urllib.parse
 from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from flask import Flask, render_template, jsonify, send_file, abort, request, session, redirect
 from markupsafe import Markup
+from werkzeug.security import generate_password_hash, check_password_hash
 
 import database
 import config
 import translations
+from logger import get_logger, get_audit
+
+log = get_logger()
+audit = get_audit()
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
 app.secret_key = config.FLASK_SECRET_KEY
 app.config["SESSION_PERMANENT"] = False
+
+
+@app.before_request
+def log_request():
+    path = request.path
+    if path.startswith("/static") or path.startswith("/assets"):
+        return
+    log.info(f"{request.method} {path}")
 
 
 def get_lang():
@@ -80,11 +94,6 @@ def inject_translations():
     return dict(_=translate, lang=lang, dir_="rtl" if lang == "ar" else "ltr")
 
 
-@app.teardown_appcontext
-def _close_db(_exc):
-    database.close_db()
-
-
 @app.route("/")
 def index():
     if "user" not in session:
@@ -94,25 +103,83 @@ def index():
     cities = [translate_city(c, lang) for c in cities]
     return render_template("index.html", cities=cities, user=session["user"])
 
+
+
 @app.route("/signup")
 def signup():
     if "user" in session:
         return redirect("/")
-    return render_template("signup.html")
+    return render_template("signup.html", error=request.args.get("error"), show_login=False)
 
 @app.route("/signin", methods=["POST"])
 def signin():
-    session["user"] = {
-        "first_name": request.form["first_name"],
-        "last_name": request.form["last_name"],
-        "email": request.form["email"],
-        "country": request.form["country"],
-        "phone": request.form.get("phone", ""),
-        "birthdate": request.form.get("birthdate", ""),
+    email = request.form["email"]
+    password = request.form.get("password", "")
+    form_type = request.form.get("form", "signup")
+    
+    if form_type == "login":
+        existing = database.get_user_by_email(email)
+        
+        if not existing:
+            return render_template("signup.html", error=translate("err_email_not_found"), show_login=True)
+        if not check_password_hash(existing["password"], password):
+            audit.warning(f"FAILED LOGIN | {email}")
+            return render_template("signup.html", error=translate("login_err_password"), show_login=True)
+        audit.info(f"LOGIN | {email}")
+        session["user"] = existing
+        return redirect("/")
+
+    # --- signup validation ---
+    first = request.form.get("first_name", "")
+    last = request.form.get("last_name", "")
+    country = request.form.get("country", "")
+    phone = request.form.get("phone", "")
+    bd = request.form.get("birthdate", "")
+
+    if re.search(r"\d", first):
+        return render_template("signup.html", error=translate("err_prenom_numbers"), show_login=False)
+    if re.search(r"\d", last):
+        return render_template("signup.html", error=translate("err_nom_numbers"), show_login=False)
+    if re.search(r"\d", country):
+        return render_template("signup.html", error=translate("err_pays_numbers"), show_login=False)
+    if phone and re.search(r"[A-Za-z]", phone):
+        return render_template("signup.html", error=translate("err_phone_letters"), show_login=False)
+
+    if bd:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", bd):
+            return redirect("/signup")
+        try:
+            year = int(bd[:4])
+            if year < 1960:
+                return render_template("signup.html", error=translate("err_birthdate_year_old"), show_login=False)
+            if year > 2026:
+                return render_template("signup.html", error=translate("err_birthdate_year_future"), show_login=False)
+        except ValueError:
+            return redirect("/signup")
+
+    existing = database.get_user_by_email(email)
+    if existing:
+        return render_template("signup.html", error=translate("signup_err_exists"), show_login=True)
+    
+    user_data = {
+        "first_name": first,
+        "last_name": last,
+        "email": email,
+        "country": country,
+        "phone": phone,
+        "birthdate": bd,
+        "password": generate_password_hash(password),
     }
+    saved = database.add_user(user_data)
+    if not saved:
+        audit.warning(f"REGISTER FAILED (duplicate) | {email}")
+        return render_template("signup.html", error=translate("signup_err_exists"), show_login=True)
+    audit.info(f"REGISTER | {email}")
+    user_data["id"] = saved.get("id")
+    session["user"] = user_data
     return redirect("/")
 
-@app.route("/signout")
+@app.route("/logout")
 def signout():
     session.pop("user", None)
     return redirect("/signup")
@@ -193,19 +260,21 @@ def api_chat():
             return jsonify({"reply": "\n\n".join(replies)})
     return jsonify({"reply": translate("chat_fallback")})
 
-def send_email(to_email, subject, body):
+def send_email(to_email, subject, body, html=False):
     if not config.SMTP_USER or not config.SMTP_PASS:
         return False, "SMTP_USER ou SMTP_PASS vide"
     try:
-        m = MIMEMultipart("alternative")
-        m["From"] = config.SMTP_FROM
-        m["To"] = to_email
-        m["Subject"] = subject
-        m.attach(MIMEText(body, "plain", "utf-8"))
+        subtype = "html" if html else "plain"
+        msg = MIMEText(str(body), subtype, "utf-8")
+        msg["From"] = config.SMTP_FROM
+        msg["To"] = to_email
+        msg["Subject"] = subject
+        msg["Date"] = datetime.now().strftime("%a, %d %b %Y %H:%M:%S +0000")
+        msg["Message-ID"] = "<{:.0f}@touristique-guide>".format(datetime.now().timestamp() * 1000)
         server = smtplib.SMTP(config.SMTP_HOST, config.SMTP_PORT, timeout=15)
         server.starttls()
         server.login(config.SMTP_USER, config.SMTP_PASS)
-        server.sendmail(config.SMTP_FROM, [to_email], m.as_bytes())
+        server.sendmail(config.SMTP_FROM, [to_email], msg.as_string().encode("utf-8"))
         server.quit()
         return True, "OK"
     except Exception as e:
@@ -238,19 +307,29 @@ def admin_dashboard():
         return redirect("/admin")
     reservations = database.get_reservations()
     for r in reservations:
-        raw = r.get("menu_items", "")
-        if raw:
+        items = r.get("menu_items", "")
+        if isinstance(items, str) and items:
             try:
-                items = json.loads(raw)
-                r["menu_display"] = ", ".join(["{} x{}".format(m.get("key",""), m.get("qty","")) for m in items])
-            except:
-                r["menu_display"] = raw
+                items = json.loads(items)
+            except Exception:
+                items = []
+        if isinstance(items, list):
+            r["menu_display"] = ", ".join(["{} x{}".format(m.get("key",""), m.get("qty","")) for m in items])
         else:
             r["menu_display"] = ""
-    reservations.reverse()
     msg = request.args.get("msg", "")
     return render_template("admin_dashboard.html", reservations=reservations, msg=msg)
 
+
+@app.route("/admin/test-email")
+def admin_test_email():
+    if not session.get("admin"):
+        return redirect("/admin")
+    ok, err = send_email(config.SMTP_USER, "Test Email", "Ceci est un email de test depuis Guide Touristique.")
+    if ok:
+        return redirect("/admin/dashboard?msg=" + urllib.parse.quote("Test email envoyé à " + config.SMTP_USER))
+    else:
+        return redirect("/admin/dashboard?msg=" + urllib.parse.quote("Test ÉCHEC: " + err))
 
 @app.route("/admin/accept/<int:res_id>")
 def admin_accept(res_id):
@@ -258,16 +337,19 @@ def admin_accept(res_id):
         return redirect("/admin")
     r = database.update_reservation_status(res_id, "accepted")
     if r:
+        audit.info(f"ACCEPT RESERVATION | {res_id} | {r.get('item_name','')} ({r.get('category','')}) by {r.get('name','')}")
         menu = r.get("menu_items","")
         if menu:
             try: menu = json.loads(menu); menu = "\n".join(["- {} x {}".format(m.get("key",""), m.get("qty","")) for m in menu])
-            except: pass
-        body = translate("email_body_accepted", name=r.get("name",""), item=r.get("item_name",""),
+            except Exception: pass
+        pay_link = config.SITE_URL + "/paiement/" + str(r.get("id",""))
+        body_html = translate("email_body_accepted", name=r.get("name",""), item=r.get("item_name",""),
                          category=r.get("category",""), city=r.get("city_name",""),
                          checkin=r.get("date_res",""), checkout=r.get("nights",""),
-                         guests=str(r.get("persons","")), menu_items=menu)
+                         guests=str(r.get("persons","")), menu_items=menu,
+                         payment_link=pay_link)
         subject = translate("email_subject_accepted")
-        ok, err = send_email(r.get("email",""), subject, body)
+        ok, err = send_email(r.get("email",""), subject, body_html, html=True)
         if ok:
             return redirect("/admin/dashboard?msg=" + urllib.parse.quote("Email envoyé à " + r.get("email","")))
         else:
@@ -281,6 +363,7 @@ def admin_refuse(res_id):
         return redirect("/admin")
     r = database.update_reservation_status(res_id, "refused")
     if r:
+        audit.info(f"REFUSE RESERVATION | {res_id} | {r.get('item_name','')} ({r.get('category','')}) by {r.get('name','')}")
         body = translate("email_body_refused", name=r.get("name",""), item=r.get("item_name",""),
                          category=r.get("category",""), city=r.get("city_name",""),
                          checkin=r.get("date_res",""), guests=str(r.get("persons","")))
@@ -292,12 +375,6 @@ def admin_refuse(res_id):
             return redirect("/admin/dashboard?msg=" + urllib.parse.quote("Email ÉCHEC: " + err))
     return redirect("/admin/dashboard?msg=" + urllib.parse.quote("Réservation refusée"))
 
-
-@app.route("/admin/generate")
-def admin_generate():
-    if not session.get("admin"):
-        return redirect("/admin")
-    return redirect("/admin/dashboard?msg=" + translate("admin_generate_ok"))
 
 
 @app.route("/admin/logout")
@@ -410,17 +487,47 @@ def api_reserve():
     data = request.json
     if not data:
         return jsonify({"error": "no data"}), 400
+    bd = data.get("birthdate", "")
+    dr = data.get("date_res", "")
+    if bd and not re.match(r"^\d{4}-\d{2}-\d{2}$", bd):
+        return jsonify({"error": "invalid birthdate format"}), 400
+    if dr and not re.match(r"^\d{4}-\d{2}-\d{2}$", dr):
+        return jsonify({"error": "invalid date format"}), 400
+    cat = data.get("category", "")
+    if cat == "hotel":
+        nights = data.get("nights", "")
+        persons = data.get("persons", "")
+        try:
+            n = int(nights)
+            p = int(persons)
+        except (ValueError, TypeError):
+            return jsonify({"error": "invalid nights or persons"}), 400
+        if n < 1:
+            return jsonify({"error": "nights must be at least 1"}), 400
+        if p < 1:
+            return jsonify({"error": "persons must be at least 1"}), 400
+        if p == 1 and n >= 9:
+            return jsonify({"error": "1 person cannot book 9 nights or more"}), 400
+    elif cat == "restaurant":
+        menu_str = data.get("menu_items", "")
+        if not menu_str:
+            return jsonify({"error": "no menu items selected"}), 400
+        try:
+            items = json.loads(menu_str)
+            if not items or len(items) == 0:
+                return jsonify({"error": "no menu items selected"}), 400
+        except json.JSONDecodeError:
+            return jsonify({"error": "invalid menu data"}), 400
     res = {
-        "user_email": session["user"].get("email", ""),
         "name": data.get("name", ""),
         "email": data.get("email", ""),
         "phone": data.get("phone", ""),
-        "birthdate": data.get("birthdate", ""),
+        "birthdate": bd,
         "city_id": data.get("city_id", ""),
         "city_name": data.get("city_name", ""),
         "category": data.get("category", ""),
         "item_name": data.get("item_name", ""),
-        "date_res": data.get("date_res", ""),
+        "date_res": dr,
         "nights": data.get("nights", ""),
         "persons": data.get("persons", ""),
         "total": data.get("total", ""),
@@ -428,7 +535,16 @@ def api_reserve():
         "created_at": datetime.now().isoformat(),
     }
     saved = database.add_reservation(res)
+    audit.info(f"NEW RESERVATION | {saved.get('id')} | {data.get('item_name')} ({data.get('category')}) | {data.get('city_name')} | {data.get('email')}")
     return jsonify({"ok": True, "id": saved.get("id")})
+
+
+@app.route("/paiement/<int:res_id>")
+def paiement(res_id):
+    r = database.get_reservation(res_id)
+    if not r:
+        abort(404)
+    return render_template("payment.html", res=r)
 
 
 @app.route("/assets/cities/<path:filename>")
@@ -442,4 +558,5 @@ def assets(filename):
 
 
 if __name__ == "__main__":
-    app.run(debug=config.FLASK_DEBUG, port=config.FLASK_PORT, host="0.0.0.0")
+    port = int(os.environ.get("PORT",5000))
+    app.run(host="0.0.0.0", port=port)

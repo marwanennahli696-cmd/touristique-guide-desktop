@@ -1,287 +1,374 @@
 import json
-import os
+from datetime import datetime
+import mysql.connector
 from typing import Any, Dict, List, Optional
 
-try:
-    import pymysql
-    import pymysql.cursors
-    HAS_MYSQL = True
-except ImportError:
-    HAS_MYSQL = False
-
 import config
+from logger import get_logger
 
-if HAS_MYSQL:
-    DB: Optional[pymysql.Connection] = None
-else:
-    DB = None
+log = get_logger()
 
 
-def _mysql_connect() -> Optional[Any]:
-    if not HAS_MYSQL:
-        return None
+def _connect():
     try:
-        return pymysql.connect(
-            host=config.MYSQL["host"],
-            user=config.MYSQL["user"],
-            password=config.MYSQL["password"],
-            database=config.MYSQL["database"],
-            charset="utf8mb4",
-            cursorclass=pymysql.cursors.DictCursor,
+        return mysql.connector.connect(
+            host=config.MYSQL_HOST,
+            user=config.MYSQL_USER,
+            password=config.MYSQL_PASS,
+            database=config.MYSQL_DB,
         )
-    except Exception:
+    except mysql.connector.Error as e:
+        log.error(f"Connection error: {e}")
         return None
 
 
-def _ensure_tables(c) -> None:
-    if not HAS_MYSQL:
-        return
-    with c.cursor() as cur:
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS cities (
-                id VARCHAR(50) PRIMARY KEY, name VARCHAR(100), subtitle VARCHAR(200),
-                description TEXT, accent_r INT DEFAULT 80, accent_g INT DEFAULT 120,
-                accent_b INT DEFAULT 160, image VARCHAR(300), map_url TEXT,
-                population VARCHAR(50), language VARCHAR(50), currency VARCHAR(50),
-                climate VARCHAR(50), lat FLOAT DEFAULT 0, lng FLOAT DEFAULT 0
-            )
-        """)
-        for tbl in ("restaurants", "hotels", "transports", "places"):
-            cur.execute(f"""
-                CREATE TABLE IF NOT EXISTS {tbl} (
-                    id INT AUTO_INCREMENT PRIMARY KEY, city_id VARCHAR(50),
-                    name VARCHAR(200), image VARCHAR(300), note TEXT,
-                    stars INT DEFAULT NULL,
-                    FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE CASCADE
-                )
-            """)
-        c.commit()
+def _close(cursor, conn):
+    try:
+        if cursor: cursor.close()
+    except Exception:
+        pass
+    try:
+        if conn: conn.close()
+    except Exception:
+        pass
 
 
-def get_db() -> Optional[Any]:
-    global DB
-    if DB is None and HAS_MYSQL:
-        DB = _mysql_connect()
-        if DB:
-            _ensure_tables(DB)
-    return DB
-
-
-def close_db() -> None:
-    global DB
-    if DB:
-        DB.close()
-        DB = None
-
-
-# ----- JSON helpers -----
-
-def load_json() -> List[Dict[str, Any]]:
-    if not os.path.exists(config.DATA_FILE):
-        return []
-    with open(config.DATA_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def save_json(data: List[Dict[str, Any]]) -> None:
-    with open(config.DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-
-def _city_to_row(c: Dict) -> Dict:
-    s = c.get("stats") or {}
-    loc = c.get("location") or {}
-    a = c.get("accent") or [80, 120, 160]
+def _row_to_city(row):
+    if not row:
+        return None
     return {
-        "id": c["id"], "name": c.get("name", ""), "subtitle": c.get("subtitle", ""),
-        "description": c.get("description", ""), "image": c.get("image", ""),
-        "map_url": c.get("map_url", ""), "population": s.get("population", ""),
-        "language": s.get("language", ""), "currency": s.get("currency", ""),
-        "climate": s.get("climate", ""), "lat": loc.get("lat", 0), "lng": loc.get("lng", 0),
-        "accent_r": int(a[0]) if len(a) > 0 else 80,
-        "accent_g": int(a[1]) if len(a) > 1 else 120,
-        "accent_b": int(a[2]) if len(a) > 2 else 160,
+        "id": row[0],
+        "name": row[1],
+        "subtitle": row[2] or "",
+        "description": row[3] or "",
+        "image": row[4] or "",
+        "map_url": row[5] or "",
+        "accent": json.loads(row[6]) if row[6] else [82, 116, 158],
+        "stats": {
+            "population": row[7] or "",
+            "language": row[8] or "",
+            "currency": row[9] or "MAD",
+            "climate": row[10] or "",
+        },
+        "location": {
+            "lat": row[11] or 0,
+            "lng": row[12] or 0,
+        },
+        "restaurants": json.loads(row[13]) if row[13] else [],
+        "hotels": json.loads(row[14]) if row[14] else [],
+        "transports": json.loads(row[15]) if row[15] else [],
+        "places": json.loads(row[16]) if row[16] else [],
     }
 
-
-def _row_to_city(row: Dict) -> Dict:
-    return {
-        "id": row["id"], "name": row["name"], "subtitle": row.get("subtitle", ""),
-        "description": row.get("description", ""), "image": row.get("image", ""),
-        "map_url": row.get("map_url", ""),
-        "accent": [row.get("accent_r", 80), row.get("accent_g", 120), row.get("accent_b", 160)],
-        "stats": {"population": row.get("population", ""), "language": row.get("language", ""),
-                   "currency": row.get("currency", ""), "climate": row.get("climate", "")},
-        "location": {"lat": row.get("lat", 0), "lng": row.get("lng", 0)},
-        "restaurants": [], "hotels": [], "transports": [], "places": [],
-    }
-
-
-# ----- Sync MySQL <-> JSON -----
-
-def mysql_to_json() -> List[Dict[str, Any]]:
-    db = get_db()
-    if not db:
-        return load_json()
-    with db.cursor() as cur:
-        cur.execute("SELECT * FROM cities")
-        city_rows = cur.fetchall()
-        cities = []
-        for cr in city_rows:
-            c = _row_to_city(cr)
-            for tbl in ("restaurants", "hotels", "transports", "places"):
-                cur.execute(f"SELECT * FROM {tbl} WHERE city_id=%s ORDER BY id", (cr["id"],))
-                items = []
-                for r in cur.fetchall():
-                    item = {"name": r["name"]}
-                    if r.get("image"):
-                        item["image"] = r["image"]
-                    if r.get("note"):
-                        item["note"] = r["note"]
-                    if r.get("stars") is not None:
-                        item["stars"] = r["stars"]
-                    items.append(item)
-                c[tbl] = items
-            cities.append(c)
-    return cities
-
-
-def json_to_mysql() -> bool:
-    db = get_db()
-    if not db:
-        return False
-    cities = load_json()
-    with db.cursor() as cur:
-        for c in cities:
-            row = _city_to_row(c)
-            cols = ", ".join(row.keys())
-            vals = ", ".join(["%s"] * len(row))
-            cur.execute(f"REPLACE INTO cities ({cols}) VALUES ({vals})", tuple(row.values()))
-            cid = c["id"]
-            for tbl in ("restaurants", "hotels", "transports", "places"):
-                cur.execute(f"DELETE FROM {tbl} WHERE city_id=%s", (cid,))
-                for item in c.get(tbl, []):
-                    cur.execute(
-                        f"INSERT INTO {tbl} (city_id, name, image, note, stars) VALUES (%s,%s,%s,%s,%s)",
-                        (cid, item.get("name", ""), item.get("image", ""),
-                         item.get("note", ""), item.get("stars"))
-                    )
-        db.commit()
-    return True
-
-
-# ----- CRUD on JSON (source of truth) -----
 
 def get_all_cities() -> List[Dict[str, Any]]:
-    return load_json()
+    conn = _connect()
+    if not conn:
+        return []
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM cities")
+        rows = cursor.fetchall()
+        return [_row_to_city(r) for r in rows]
+    except mysql.connector.Error as e:
+        log.error(f"get_all_cities error: {e}")
+        return []
+    finally:
+        _close(cursor, conn)
 
 
 def get_city(city_id: str) -> Optional[Dict[str, Any]]:
-    for c in load_json():
-        if c["id"] == city_id:
-            return c
-    return None
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM cities WHERE id = %s", (city_id,))
+        row = cursor.fetchone()
+        return _row_to_city(row)
+    except mysql.connector.Error as e:
+        log.error(f"get_city error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
 
 
-def save_city(data: Dict[str, Any]) -> Dict[str, Any]:
-    cities = load_json()
-    for i, c in enumerate(cities):
-        if c["id"] == data["id"]:
-            cities[i] = data
-            break
-    else:
-        cities.append(data)
-    save_json(cities)
-    json_to_mysql()
-    return data
+def save_city(data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("SELECT id FROM cities WHERE id = %s", (data["id"],))
+        exists = cursor.fetchone()
+        stats = data.get("stats", {})
+        loc = data.get("location", {})
+        accent = json.dumps(data.get("accent", [82, 116, 158]))
+        restaurants = json.dumps(data.get("restaurants", []))
+        hotels = json.dumps(data.get("hotels", []))
+        transports = json.dumps(data.get("transports", []))
+        places = json.dumps(data.get("places", []))
+        if exists:
+            cursor.execute("""
+                UPDATE cities SET
+                    name=%s, subtitle=%s, description=%s, image=%s, map_url=%s,
+                    accent=%s, population=%s, language=%s, currency=%s, climate=%s,
+                    lat=%s, lng=%s, restaurants=%s, hotels=%s, transports=%s, places=%s
+                WHERE id=%s
+            """, (
+                data["name"], data.get("subtitle",""), data.get("description",""),
+                data.get("image",""), data.get("map_url",""),
+                accent, stats.get("population",""), stats.get("language",""),
+                stats.get("currency","MAD"), stats.get("climate",""),
+                loc.get("lat",0), loc.get("lng",0),
+                restaurants, hotels, transports, places,
+                data["id"],
+            ))
+        else:
+            cursor.execute("""
+                INSERT INTO cities (id, name, subtitle, description, image, map_url,
+                    accent, population, language, currency, climate,
+                    lat, lng, restaurants, hotels, transports, places)
+                VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+            """, (
+                data["id"], data["name"], data.get("subtitle",""),
+                data.get("description",""), data.get("image",""), data.get("map_url",""),
+                accent, stats.get("population",""), stats.get("language",""),
+                stats.get("currency","MAD"), stats.get("climate",""),
+                loc.get("lat",0), loc.get("lng",0),
+                restaurants, hotels, transports, places,
+            ))
+        conn.commit()
+        return data
+    except mysql.connector.Error as e:
+        log.error(f"save_city error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
 
 
 def delete_city(city_id: str) -> bool:
-    cities = load_json()
-    new_cities = [c for c in cities if c["id"] != city_id]
-    if len(new_cities) == len(cities):
+    conn = _connect()
+    if not conn:
         return False
-    save_json(new_cities)
-    json_to_mysql()
-    return True
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM cities WHERE id = %s", (city_id,))
+        deleted = cursor.rowcount > 0
+        conn.commit()
+        return deleted
+    except mysql.connector.Error as e:
+        log.error(f"delete_city error: {e}")
+        return False
+    finally:
+        _close(cursor, conn)
 
 
 def add_item(city_id: str, section: str, item: Dict[str, Any]) -> Optional[Dict]:
-    cities = load_json()
-    for c in cities:
-        if c["id"] == city_id:
-            items = c.setdefault(section, [])
-            items.append(item)
-            save_json(cities)
-            json_to_mysql()
-            return item
-    return None
+    city = get_city(city_id)
+    if not city:
+        return None
+    items = city.setdefault(section, [])
+    items.append(item)
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute(f"UPDATE cities SET `{section}`=%s WHERE id=%s", (json.dumps(items), city_id))
+        conn.commit()
+        return item
+    except mysql.connector.Error as e:
+        log.error(f"add_item error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
 
 
 def update_item(city_id: str, section: str, idx: int, item: Dict) -> Optional[Dict]:
-    cities = load_json()
-    for c in cities:
-        if c["id"] == city_id:
-            items = c.setdefault(section, [])
-            if 0 <= idx < len(items):
-                items[idx] = item
-                save_json(cities)
-                json_to_mysql()
-                return item
+    city = get_city(city_id)
+    if not city:
+        return None
+    items = city.get(section, [])
+    if 0 <= idx < len(items):
+        items[idx] = item
+        conn = _connect()
+        if not conn:
+            return None
+        cursor = None
+        try:
+            cursor = conn.cursor()
+            cursor.execute(f"UPDATE cities SET `{section}`=%s WHERE id=%s", (json.dumps(items), city_id))
+            conn.commit()
+            return item
+        except mysql.connector.Error as e:
+            log.error(f"update_item error: {e}")
+            return None
+        finally:
+            _close(cursor, conn)
     return None
 
 
 def delete_item(city_id: str, section: str, idx: int) -> bool:
-    cities = load_json()
-    for c in cities:
-        if c["id"] == city_id:
-            items = c.setdefault(section, [])
-            if 0 <= idx < len(items):
-                items.pop(idx)
-                save_json(cities)
-                json_to_mysql()
-                return True
+    city = get_city(city_id)
+    if not city:
+        return False
+    items = city.get(section, [])
+    if 0 <= idx < len(items):
+        items.pop(idx)
+        conn = _connect()
+        if not conn:
+            return False
+        cursor = None
+        try:
+            cursor = conn.cursor()
+            cursor.execute(f"UPDATE cities SET `{section}`=%s WHERE id=%s", (json.dumps(items), city_id))
+            conn.commit()
+            return True
+        except mysql.connector.Error as e:
+            log.error(f"delete_item error: {e}")
+            return False
+        finally:
+            _close(cursor, conn)
     return False
 
 
-# ----- Reservations -----
-
-RESERVATIONS_FILE = os.path.join(os.path.dirname(config.DATA_FILE), "reservations.json")
-
-
-def load_reservations():
-    if not os.path.exists(RESERVATIONS_FILE):
-        return []
-    with open(RESERVATIONS_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
-
-
-def save_reservations(data):
-    with open(RESERVATIONS_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-
 def add_reservation(res):
-    all_r = load_reservations()
-    res["id"] = int(os.path.getmtime(RESERVATIONS_FILE) * 1000) if os.path.exists(RESERVATIONS_FILE) else 1
-    res["status"] = "pending"
-    all_r.append(res)
-    save_reservations(all_r)
-    return res
+    conn = _connect()
+    if not conn:
+        res["id"] = 0
+        res["status"] = "pending"
+        return res
+    cursor = None
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO reservations (name, email, phone, birthdate,
+                city_id, city_name, category, item_name, date_res,
+                nights, persons, total, menu_items, created_at, status)
+            VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+        """, (
+            res.get("name",""), res.get("email",""),
+            res.get("phone",""), res.get("birthdate",""),
+            res.get("city_id",""), res.get("city_name",""),
+            res.get("category",""), res.get("item_name",""),
+            res.get("date_res",""), res.get("nights",""), res.get("persons",""),
+            res.get("total",""), json.dumps(res.get("menu_items","")),
+            res.get("created_at",""), "pending",
+        ))
+        res_id = cursor.lastrowid
+        conn.commit()
+        res["id"] = res_id
+        res["status"] = "pending"
+        return res
+    except mysql.connector.Error as e:
+        log.error(f"add_reservation error: {e}")
+        res["id"] = 0
+        res["status"] = "pending"
+        return res
+    finally:
+        _close(cursor, conn)
 
 
 def get_reservations(status=None):
-    all_r = load_reservations()
-    if status:
-        return [r for r in all_r if r["status"] == status]
-    return all_r
+    conn = _connect()
+    if not conn:
+        return []
+    cursor = None
+    try:
+        cursor = conn.cursor(dictionary=True)
+        if status:
+            cursor.execute("SELECT * FROM reservations WHERE status = %s ORDER BY id DESC", (status,))
+        else:
+            cursor.execute("SELECT * FROM reservations ORDER BY id DESC")
+        rows = cursor.fetchall()
+        for r in rows:
+            if r.get("menu_items") and isinstance(r["menu_items"], str):
+                try:
+                    r["menu_items"] = json.loads(r["menu_items"])
+                except:
+                    pass
+        return rows
+    except mysql.connector.Error as e:
+        log.error(f"get_reservations error: {e}")
+        return []
+    finally:
+        _close(cursor, conn)
+
+
+def get_reservation(res_id):
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM reservations WHERE id = %s", (res_id,))
+        return cursor.fetchone()
+    except mysql.connector.Error as e:
+        log.error(f"get_reservation error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
+
+
+def add_user(data):
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("""INSERT INTO users (first_name, last_name, email, country, phone, birthdate, password, created_at)
+                          VALUES (%s,%s,%s,%s,%s,%s,%s,%s)""",
+                       (data["first_name"], data["last_name"], data["email"],
+                        data["country"], data.get("phone",""), data.get("birthdate",""),
+                        data["password"], datetime.now().isoformat()))
+        conn.commit()
+        return {"id": cursor.lastrowid}
+    except mysql.connector.Error as e:
+        log.error(f"add_user error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
+
+
+def get_user_by_email(email):
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM users WHERE email = %s", (email,))
+        return cursor.fetchone()
+    except mysql.connector.Error as e:
+        log.error(f"get_user_by_email error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)
 
 
 def update_reservation_status(res_id, status):
-    all_r = load_reservations()
-    for r in all_r:
-        if r.get("id") == res_id:
-            r["status"] = status
-            save_reservations(all_r)
-            return r
-    return None
+    conn = _connect()
+    if not conn:
+        return None
+    cursor = None
+    try:
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT * FROM reservations WHERE id = %s", (res_id,))
+        r = cursor.fetchone()
+        if r:
+            cursor.execute("UPDATE reservations SET status = %s WHERE id = %s", (status, res_id))
+            conn.commit()
+        return r
+    except mysql.connector.Error as e:
+        log.error(f"update_reservation_status error: {e}")
+        return None
+    finally:
+        _close(cursor, conn)

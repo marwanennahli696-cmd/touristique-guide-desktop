@@ -1,0 +1,73 @@
+2026-06-29 02:14:09 [INFO] GET /
+2026-06-29 02:14:09 [INFO] GET /favicon.ico
+2026-06-29 02:14:22 [INFO] POST /signin
+2026-06-29 02:14:27 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:14:54 [INFO] POST /signin
+2026-06-29 02:14:58 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:15:03 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:15:20 [INFO] POST /signin
+2026-06-29 02:15:24 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:15:28 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:15:42 [INFO] POST /signin
+2026-06-29 02:15:46 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 02:18:35 [INFO] POST /signin
+2026-06-29 02:18:48 [INFO] POST /signin
+2026-06-29 02:18:48 [INFO] GET /
+2026-06-29 02:18:52 [INFO] GET /city/agadir
+2026-06-29 02:19:32 [INFO] POST /api/reserve
+2026-06-29 02:19:52 [INFO] GET /logout
+2026-06-29 02:19:52 [INFO] GET /signup
+2026-06-29 02:19:59 [INFO] POST /api/admin/login
+2026-06-29 02:20:00 [INFO] GET /admin/dashboard
+2026-06-29 02:20:06 [INFO] GET /admin/accept/23
+2026-06-29 02:20:06 [INFO] GET /admin/dashboard
+2026-06-29 02:23:13 [INFO] GET /
+2026-06-29 02:23:34 [INFO] GET /
+2026-06-29 02:23:53 [INFO] POST /signin
+2026-06-29 02:33:46 [INFO] GET /
+2026-06-29 02:34:02 [INFO] POST /signin
+2026-06-29 02:34:16 [INFO] POST /signin
+2026-06-29 02:44:43 [INFO] GET /
+2026-06-29 02:46:50 [INFO] POST /signin
+2026-06-29 02:47:11 [INFO] POST /signin
+2026-06-29 02:47:26 [INFO] POST /signin
+2026-06-29 02:47:58 [INFO] POST /signin
+2026-06-29 02:47:58 [INFO] GET /
+2026-06-29 02:48:41 [INFO] GET /logout
+2026-06-29 02:48:41 [INFO] GET /signup
+2026-06-29 02:48:52 [INFO] POST /signin
+2026-06-29 05:48:42 [INFO] GET /
+2026-06-29 05:48:42 [INFO] GET /favicon.ico
+2026-06-29 05:49:09 [INFO] GET /
+2026-06-29 05:49:11 [INFO] GET /
+2026-06-29 05:49:28 [INFO] POST /signin
+2026-06-29 05:49:33 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 05:49:37 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 05:50:14 [INFO] POST /signin
+2026-06-29 05:50:18 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 05:50:23 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 05:50:46 [INFO] POST /api/admin/login
+2026-06-29 05:50:46 [INFO] GET /admin/dashboard
+2026-06-29 05:50:50 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-06-29 05:51:01 [INFO] GET /admin/dashboard
+2026-06-29 05:51:05 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:00:39 [INFO] GET /
+2026-07-01 09:00:39 [INFO] GET /favicon.ico
+2026-07-01 09:01:38 [INFO] POST /signin
+2026-07-01 09:01:43 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:01:47 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:02:09 [INFO] POST /signin
+2026-07-01 09:02:13 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:02:21 [INFO] POST /signin
+2026-07-01 09:02:25 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:02:32 [INFO] POST /signin
+2026-07-01 09:02:36 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:02:40 [INFO] POST /signin
+2026-07-01 09:02:44 [ERROR] Connection error: 2003 (HY000): Can't connect to MySQL server on 'localhost:3306' (10061)
+2026-07-01 09:03:24 [INFO] POST /signin
+2026-07-01 09:03:52 [INFO] POST /signin
+2026-07-01 09:04:14 [INFO] POST /signin
+2026-07-01 09:04:14 [INFO] GET /
+2026-07-01 09:04:18 [INFO] GET /city/agadir
+2026-07-01 09:04:26 [INFO] GET /
+2026-07-01 09:04:29 [INFO] GET /city/casablanca
